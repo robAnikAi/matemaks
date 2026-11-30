@@ -155,57 +155,6 @@ private fun Equation(prompt: String, hint: String?) {
 }
 
 @Composable
-private fun AnswerLine(value: String) {
-    Column(Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth().height(50.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Label("ОТВЕТ")
-            Text(
-                text = if (value.isEmpty()) "—" else value.replace('-', '−'),
-                fontFamily = Serif,
-                fontSize = 34.sp,
-                color = if (value.isEmpty()) InkMuted.copy(alpha = 0.45f) else Ink,
-            )
-        }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(Ink.copy(alpha = 0.18f)))
-    }
-}
-
-@Composable
-private fun Keypad(
-    onDigit: (Char) -> Unit,
-    onSign: () -> Unit,
-    onBackspace: () -> Unit,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf(listOf('1', '2', '3'), listOf('4', '5', '6'), listOf('7', '8', '9')).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                row.forEach { digit ->
-                    KeySurface(Modifier.weight(1f), { onDigit(digit) }) { DigitText(digit) }
-                }
-            }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            KeySurface(Modifier.weight(1f), onSign) {
-                Text("±", fontFamily = Mono, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = Ink)
-            }
-            KeySurface(Modifier.weight(1f), { onDigit('0') }) { DigitText('0') }
-            KeySurface(Modifier.weight(1f), onBackspace) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_backspace),
-                    contentDescription = "Стереть",
-                    tint = Ink,
-                    modifier = Modifier.size(22.dp),
-                )
-            }
-        }
-    }
-}
-
-@Composable
 private fun FeedbackPanel(attempt: Attempt) {
     Column(
         Modifier
@@ -289,26 +238,6 @@ private fun StatusChip(attempt: Attempt) {
             .background(tint)
             .padding(horizontal = 8.dp, vertical = 5.dp),
     )
-}
-
-@Composable
-private fun StepRow(index: Int, text: String) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 5.dp)) {
-        Text(
-            text = index.toString().padStart(2, '0'),
-            fontFamily = Mono,
-            fontSize = 10.sp,
-            color = Accent,
-            modifier = Modifier.width(26.dp).padding(top = 4.dp),
-        )
-        Text(
-            text = text,
-            fontFamily = Serif,
-            fontSize = 17.sp,
-            lineHeight = 23.sp,
-            color = Ink,
-        )
-    }
 }
 
 fun formatSeconds(seconds: Float): String = String.format(Locale.US, "%.1f", seconds)

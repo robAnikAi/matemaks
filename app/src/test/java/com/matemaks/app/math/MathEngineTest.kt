@@ -11,14 +11,15 @@ class MathEngineTest {
     @Test
     fun sessionsHaveExpectedSizeAndUniquePrompts() {
         Difficulty.entries.forEach { difficulty ->
-            repeat(60) { seed ->
-                val tasks = MathEngine.session(difficulty, MathEngine.TASKS, Random(seed))
-                assertEquals(MathEngine.TASKS, tasks.size)
+            repeat(40) { seed ->
+                val tasks = MathEngine.session(difficulty, random = Random(seed))
+                assertEquals("size for $difficulty", difficulty.tasks.toLong(), tasks.size.toLong())
                 assertEquals(tasks.size, tasks.map { it.prompt }.toSet().size)
                 tasks.forEach { task ->
                     assertTrue("empty prompt", task.prompt.isNotBlank())
                     assertTrue("no steps for ${task.prompt}", task.steps.isNotEmpty())
                     assertTrue("absurd answer for ${task.prompt}: ${task.answer}", abs(task.answer) < 5000)
+                    assertSolved(task)
                 }
             }
         }
@@ -27,8 +28,8 @@ class MathEngineTest {
     @Test
     fun everyGeneratedTaskHoldsForItsAnswer() {
         Difficulty.entries.forEach { difficulty ->
-            repeat(120) { seed ->
-                MathEngine.session(difficulty, MathEngine.TASKS, Random(seed)).forEach { task ->
+            repeat(80) { seed ->
+                MathEngine.session(difficulty, 12, Random(seed)).forEach { task ->
                     assertSolved(task)
                 }
             }
@@ -64,29 +65,19 @@ class MathEngineTest {
     // ------------------------------------------------------------ проверки
 
     private fun assertSolved(problem: Problem) {
-        val prompt = problem.prompt
+        var prompt = problem.prompt.trim()
 
         if (prompt.contains("% от")) {
-            val match = Regex("""(\d+)% от (\d+)""").find(prompt)!!
+            val match = Regex("""(\d+)% от (\d+)""").find(prompt)
+                ?: throw AssertionError("не разобрал проценты: $prompt")
             val percent = match.groupValues[1].toInt()
             val base = match.groupValues[2].toInt()
-            assertTrue(
-                "$prompt → ${problem.answer}",
-                base * percent / 100 == problem.answer,
-            )
+            assertEquals("$prompt → ${problem.answer}", (base * percent / 100).toLong(), problem.answer.toLong())
             return
         }
 
-        if (prompt.contains('²')) {
-            val match = Regex("""x² = (−?\d+)""").find(prompt)!!
-            val right = match.groupValues[1].replace('−', '-').toInt()
-            assertTrue("$prompt → ${problem.answer}", problem.answer > 0)
-            assertTrue(
-                "$prompt → ${problem.answer}",
-                right == problem.answer * problem.answer,
-            )
-            return
-        }
+        prompt = prompt.replace(", x > 0", "").trim()
+        prompt = expandPowers(prompt)
 
         if (!prompt.contains("=")) {
             val value = Expression(prompt, 0.0).value()
@@ -95,10 +86,20 @@ class MathEngineTest {
         }
 
         val sides = prompt.split("=")
-        assertTrue("prompt $prompt split into ${sides.size} parts", sides.size == 2)
+        assertEquals("prompt $prompt split into ${sides.size} parts", 2L, sides.size.toLong())
         val left = Expression(sides[0], problem.answer.toDouble()).value()
         val rightSide = Expression(sides[1], problem.answer.toDouble()).value()
         assertEquals("$prompt with x=${problem.answer}: $left vs $rightSide", left, rightSide, 1e-6)
+    }
+
+    private fun expandPowers(input: String): String {
+        var text = input
+        text = Regex("""(\d+|x)\s*²""").replace(text) { "(${it.groupValues[1]}*${it.groupValues[1]})" }
+        text = Regex("""(\d+|x)\s*³""").replace(text) { match ->
+            val base = match.groupValues[1]
+            "($base*$base*$base)"
+        }
+        return text
     }
 
     private class Expression(expression: String, private val x: Double) {

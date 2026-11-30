@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Матемакс — тренажёр устного счёта для Android</title>
+<meta name="description" content="Матемакс: пример на экране, время на ответ, ввод кнопками и разбор каждой ошибки. Пять уровней сложности, тренировка приёмов быстрого счёта и таблица умножения. APK для Android.">
+<meta name="theme-color" content="#F5F2EA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>МАТЕМАКС</a>
+    <nav>
+      <a href="#features">Возможности</a>
+      <a href="#levels">Уровни</a>
+      <a href="#training">Тренировка</a>
+      <a href="#table">Таблица</a>
+      <a href="#install">Установка</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="label">ANDROID · ВЕРСИЯ 1.1.0 · 5 УРОВНЕЙ</p>
+      <h1>Считай в уме.<br>Держи темп.</h1>
+      <p class="lead">
+        Пример на экране, время на ответ, ввод кнопками — без клавиатуры.
+        Ответил неверно — приложение разбирает решение по шагам. Ответил верно и быстро — оценка растёт.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/robAnikAi/matemaks/releases/latest/download/matemaks-1.1.0.apk">
+          Скачать APK
+          <span class="sub">6,7 МБ · Android 8.0+</span>
+        </a>
+        <a class="button" href="https://github.com/robAnikAi/matemaks">Исходники</a>
+      </div>
+      <p class="fine">
+        Файл лежит в релизах на GitHub. Телефон спросит разрешение на установку из этого источника — это нормально для APK вне магазина.
+      </p>
+    </div>
+
+    <div class="device" aria-label="Как выглядит задание в приложении">
+      <div class="device-head">
+        <span class="label">ЗАДАНИЕ 03 / 12</span>
+        <span class="timer">24 с</span>
+      </div>
+      <div class="timerbar"><i style="width:52%"></i></div>
+      <div class="equation">3(x + 4) = 27</div>
+      <div class="hint label">НАЙДИ X</div>
+      <div class="answer">
+        <span class="label">ОТВЕТ</span>
+        <span class="answer-value">5</span>
+      </div>
+      <div class="keys">
+        <span>1</span><span>2</span><span>3</span>
+        <span>4</span><span>5</span><span>6</span>
+        <span>7</span><span>8</span><span>9</span>
+        <span>±</span><span>0</span><span>⌫</span>
+      </div>
+      <div class="check">ПРОВЕРИТЬ</div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="section-head">
+      <p class="label">01 · ЧТО ВНУТРИ</p>
+      <h2>Не тест, а тренажёр</h2>
+    </div>
+    <ol class="numbered">
+      <li>
+        <span class="num">01</span>
+        <h3>Пять уровней</h3>
+        <p>От сложения двузначных чисел до квадратных уравнений. Время на задание — от 20 до 50 секунд, количество заданий — от 8 до 15.</p>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <h3>Имя и уровень</h3>
+        <p>Никнейм хранится на телефоне. За каждую сессию начисляется опыт: 10 XP за верный ответ плюс столько же, сколько составила оценка. Уровни: Новичок, Счётчик, Скорый ум, Мастер счёта, Виртуоз, Гроссмейстер.</p>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <h3>Разбор ошибки</h3>
+        <p>Ошибся или не успел — приложение показывает верный ответ и решение по шагам, а не просто «неверно».</p>
+      </li>
+      <li>
+        <span class="num">04</span>
+        <h3>Оценка 0–100</h3>
+        <p>70% — точность ответов, 30% — скорость: сколько времени оставалось на верных заданиях. Плюс точность, среднее время и карта всех заданий.</p>
+      </li>
+      <li>
+        <span class="num">05</span>
+        <h3>Тренировка и свой пример</h3>
+        <p>Приёмы быстрого счёта с разбором, а ещё можно вписать любой свой пример — приложение посчитает точно и объяснит, как решить его в уме.</p>
+      </li>
+      <li>
+        <span class="num">06</span>
+        <h3>Таблица умножения</h3>
+        <p>Вся таблица с подсказками: удвоение, через десяток, проверка делением. И режим проверки с серией верных ответов.</p>
+      </li>
+    </ol>
+
+    <div class="feedback" aria-label="Пример разбора решения">
+      <div class="feedback-head">
+        <span class="chip wrong">НЕВЕРНО</span>
+        <span class="label">ТВОЙ ОТВЕТ: 12</span>
+      </div>
+      <p class="label">ПРАВИЛЬНЫЙ ОТВЕТ</p>
+      <p class="feedback-answer">5</p>
+      <p class="label">РАЗБОР</p>
+      <ol class="steps">
+        <li><span>01</span>Разделим обе части на 3: x + 4 = 9</li>
+        <li><span>02</span>Перенесём 4 вправо: x = 9 − 4</li>
+        <li><span>03</span>x = 5</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="levels" class="section">
+    <div class="section-head">
+      <p class="label">02 · СЛОЖНОСТЬ</p>
+      <h2>Пять уровней, разное время</h2>
+    </div>
+    <div class="table-scroll">
+      <table class="levels">
+        <thead>
+          <tr>
+            <th scope="col">Уровень</th>
+            <th scope="col">Что решаешь</th>
+            <th scope="col">Заданий</th>
+            <th scope="col">На ответ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Лёгкий</th>
+            <td>Сложение и вычитание двузначных, таблица умножения, примеры в два действия.</td>
+            <td>15</td>
+            <td>20 с</td>
+          </tr>
+          <tr>
+            <th scope="row">Средний</th>
+            <td>Линейные уравнения в одно действие: 3x = 21, x − 7 = 12, 4x + 3 = 23.</td>
+            <td>12</td>
+            <td>30 с</td>
+          </tr>
+          <tr>
+            <th scope="row">Сложный</th>
+            <td>Скобки, два-три действия, проценты, квадраты: 3(x + 4) = 27, 25% от 400, x² = 49.</td>
+            <td>12</td>
+            <td>45 с</td>
+          </tr>
+          <tr>
+            <th scope="row">Эксперт</th>
+            <td>Три действия подряд, дроби в уравнении, пропорции, проценты до 120%.</td>
+            <td>10</td>
+            <td>40 с</td>
+          </tr>
+          <tr>
+            <th scope="row">Мастер</th>
+            <td>Квадратные уравнения по Виету, обратные проценты, степени, три дроби в уравнении.</td>
+            <td>8</td>
+            <td>50 с</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="training" class="section">
+    <div class="section-head">
+      <p class="label">03 · ТРЕНИРОВКА</p>
+      <h2>Приёмы вместо столбика</h2>
+      <p class="lead small">
+        Двенадцать приёмов с примером и разбором: как прибавить 9, умножить на 25, возвести в квадрат число на 5,
+        вычесть из 1000. Каждый раскрывается по нажатию.
+      </p>
+    </div>
+
+    <div class="techniques">
+      <article>
+        <p class="label">СЛОЖЕНИЕ</p>
+        <h3>Прибавить 9</h3>
+        <p class="mono-line">47 + 9 = 47 + 10 − 1 = 56</p>
+      </article>
+      <article>
+        <p class="label">УМНОЖЕНИЕ</p>
+        <h3>Умножить на 5</h3>
+        <p class="mono-line">86 · 5 = 860 : 2 = 430</p>
+      </article>
+      <article>
+        <p class="label">УМНОЖЕНИЕ</p>
+        <h3>Умножить на 9</h3>
+        <p class="mono-line">47 · 9 = 470 − 47 = 423</p>
+      </article>
+      <article>
+        <p class="label">УМНОЖЕНИЕ</p>
+        <h3>Умножить на 11</h3>
+        <p class="mono-line">34 · 11 = 374</p>
+      </article>
+      <article>
+        <p class="label">УМНОЖЕНИЕ</p>
+        <h3>Умножить на 25</h3>
+        <p class="mono-line">36 · 25 = 3600 : 4 = 900</p>
+      </article>
+      <article>
+        <p class="label">КВАДРАТЫ</p>
+        <h3>Число на 5 в квадрате</h3>
+        <p class="mono-line">65² = 6 · 7 и 25 = 4225</p>
+      </article>
+      <article>
+        <p class="label">ВЫЧИТАНИЕ</p>
+        <h3>Из 1000</h3>
+        <p class="mono-line">1000 − 648 = 352</p>
+      </article>
+      <article>
+        <p class="label">ПРОЦЕНТЫ</p>
+        <h3>Через 1%</h3>
+        <p class="mono-line">15% от 400 = 4 · 15 = 60</p>
+      </article>
+    </div>
+
+    <div class="solver">
+      <div>
+        <p class="label">СВОЙ ПРИМЕР</p>
+        <h3>Впиши что угодно — разберём</h3>
+        <p>
+          Числа, скобки, плюс, минус, умножение и деление. Приложение посчитает точно, без округлений,
+          и объяснит каждое действие: что считать первым и каким приёмом ускорить.
+        </p>
+      </div>
+      <div class="solver-demo" aria-label="Пример работы разбора своего примера">
+        <p class="label">ВВОД</p>
+        <p class="solver-input">(18 + 24) : 6</p>
+        <p class="label">РЕЗУЛЬТАТ</p>
+        <p class="solver-value">= 7</p>
+        <ol class="steps">
+          <li><span>01</span>Сначала скобки: 18 + 24 = 42</li>
+          <li><span>02</span>Потом деление: 42 : 6 = 7</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="table" class="section">
+    <div class="section-head">
+      <p class="label">04 · ТАБЛИЦА</p>
+      <h2>Таблица умножения, которую можно учить</h2>
+    </div>
+    <div class="table-split">
+      <div class="mini-table" aria-label="Фрагмент таблицы умножения">
+        <div class="mini-head">
+          <span></span><span>6</span><span>7</span><span>8</span><span>9</span>
+        </div>
+        <div><span>6</span><span>36</span><span>42</span><span>48</span><span>54</span></div>
+        <div><span>7</span><span>42</span><span>49</span><span class="picked">56</span><span>63</span></div>
+        <div><span>8</span><span>48</span><span>56</span><span>64</span><span>72</span></div>
+        <div><span>9</span><span>54</span><span>63</span><span>72</span><span>81</span></div>
+      </div>
+      <div class="table-notes">
+        <p class="label">КЛЕТКА 7 · 8</p>
+        <p class="big-value">56</p>
+        <ol class="steps">
+          <li><span>01</span>Через соседа: 7 · 8 = 7 · 7 + 7 = 49 + 7</li>
+          <li><span>02</span>Проверка делением: 56 : 8 = 7, 56 : 7 = 8</li>
+        </ol>
+        <p class="fine">
+          Нажми на любую клетку — увидишь, как посчитать её в уме. В режиме «Проверка» приложение спрашивает
+          случайные примеры и считает серию верных ответов.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="section">
+    <div class="section-head">
+      <p class="label">05 · УСТАНОВКА</p>
+      <h2>Три шага</h2>
+    </div>
+    <ol class="install">
+      <li>
+        <span class="num">01</span>
+        <h3>Скачай APK</h3>
+        <p><a href="https://github.com/robAnikAi/matemaks/releases/latest/download/matemaks-1.1.0.apk">matemaks-1.1.0.apk</a> — 6,7 МБ.</p>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <h3>Разреши установку</h3>
+        <p>Открой файл и разреши браузеру или проводнику устанавливать приложения. Android 8.0 и новее.</p>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <h3>Начни с лёгкого</h3>
+        <p>Введи имя, пройди первую сессию — и посмотри разбор ошибок. Дальше сложность выбирается на главном экране.</p>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="label">МАТЕМАКС</p>
+      <p>Тренажёр устного счёта и уравнений для Android.</p>
+    </div>
+    <div>
+      <p><a href="https://github.com/robAnikAi/matemaks">Исходный код</a></p>
+      <p><a href="https://github.com/robAnikAi/matemaks/releases">Все релизы</a></p>
+    </div>
+    <p class="fine">
+      MIT. Шрифты PT Serif и IBM Plex Mono — SIL Open Font License.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

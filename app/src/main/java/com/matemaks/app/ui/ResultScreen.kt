@@ -91,6 +91,9 @@ fun ResultScreen(viewModel: GameViewModel) {
         Spacer(Modifier.height(14.dp))
         Rule()
 
+        Spacer(Modifier.height(14.dp))
+        XpBlock(viewModel)
+
         Spacer(Modifier.height(20.dp))
         Label("ЗАДАНИЯ")
         Spacer(Modifier.height(10.dp))
@@ -128,6 +131,58 @@ fun ResultScreen(viewModel: GameViewModel) {
         TextAction("НА ГЛАВНУЮ") { viewModel.home() }
 
         Spacer(Modifier.height(26.dp))
+    }
+}
+
+@Composable
+private fun XpBlock(viewModel: GameViewModel) {
+    val level = viewModel.level
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column {
+            Label("ОПЫТ")
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "+${viewModel.lastGain} XP",
+                fontFamily = Serif,
+                fontSize = 24.sp,
+                lineHeight = 28.sp,
+                color = Ink,
+            )
+        }
+        Column(horizontalAlignment = Alignment.End) {
+            Text(
+                text = "УР. ${level.level} · ${level.title}",
+                fontFamily = Mono,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = Accent,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "${level.intoLevel} / ${level.levelSize} XP",
+                fontFamily = Mono,
+                fontSize = 9.sp,
+                color = InkMuted,
+            )
+        }
+    }
+
+    Spacer(Modifier.height(8.dp))
+    LevelBar(level.progress)
+
+    viewModel.leveledUpTo?.let { newLevel ->
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = "Новый уровень: $newLevel · ${viewModel.level.title}",
+            fontFamily = Mono,
+            fontSize = 10.sp,
+            color = Correct,
+        )
     }
 }
 
